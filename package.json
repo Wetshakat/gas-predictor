@@ -1,0 +1,10 @@
+{
+  "name": "gasPrediction",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "tailwindcss -i ./src/style.css -o ./dist/style.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.x.x"
+  }
+}

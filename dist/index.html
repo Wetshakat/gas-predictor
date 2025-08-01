@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" class="transition-colors duration-300">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gas Prediction</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body
+    class="bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-300"
+  >
+    <nav
+      class="bg-white dark:bg-gray-800 shadow py-4 px-8 flex justify-between items-center"
+    >
+      <h1 class="text-xl font-bold text-purple-600 dark:text-purple-300">
+        <span class="text-white text-lg">only</span> RACY GAS ESTIMATOR
+      </h1>
+      <button
+        id="toggleThemeBtn"
+        class="bg-purple-500 text-white p-2 rounded hover:bg-purple-600 transition"
+      >
+        <svg
+          id="themeIcon"
+          xmlns="http://www.w3.org/2000/svg"
+          class="w-6 h-6"
+          fill="white"
+          viewBox="0 0 24 24"
+        >
+          <path d="M21.64 13.65A9 9 0 0110.35 2.36a9 9 0 1011.29 11.29z" />
+        </svg>
+      </button>
+    </nav>
+
+    <div
+      class="container mt-10 mx-auto p-4 w-50% bg-white dark:bg-gray-800 rounded-lg shadow-lg transition-colors duration-300"
+    >
+      <h2
+        class="text-3xl font-bold mb-2 text-center text-purple-600 dark:text-purple-300"
+      >
+        Gas Prediction
+      </h2>
+      <p class="text-center text-gray-600 dark:text-gray-300 mb-4">
+        Get current and predicted gas prices with estimates.
+      </p>
+
+      <div class="space-y-3">
+        <div class="flex justify-between">
+          <span class="font-medium">Current Gas Price:</span>
+          <span id="currentPrice" class="text-green-600 font-bold">--</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="font-medium">Predicted Gas Price:</span>
+          <span id="predictedPrice" class="text-blue-600 font-bold">--</span>
+        </div>
+        <div
+          class="flex justify-between text-sm text-gray-600 dark:text-gray-400"
+        >
+          <span>Slow:</span>
+          <button
+            id="slowTier"
+            class="text-yellow-500 font-bold hover:underline"
+          >
+            --
+          </button>
+        </div>
+        <div
+          class="flex justify-between text-sm text-gray-600 dark:text-gray-400"
+        >
+          <span>Average:</span>
+          <button id="avgTier" class="text-blue-500 font-bold hover:underline">
+            --
+          </button>
+        </div>
+        <div
+          class="flex justify-between text-sm text-gray-600 dark:text-gray-400"
+        >
+          <span>Fast:</span>
+          <button id="fastTier" class="text-red-500 font-bold hover:underline">
+            --
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-4">
+        <label for="gasLimitInput" class="block text-sm font-medium mb-1"
+          >Enter Gas Limit:</label
+        >
+        <input
+          id="gasLimitInput"
+          type="number"
+          class="w-full border px-2 py-1 rounded bg-white dark:bg-gray-700 dark:border-gray-600 text-black dark:text-white"
+          placeholder="e.g. 21000"
+        />
+      </div>
+
+      <div class="mt-4 text-center">
+        <button
+          id="calcBtn"
+          class="bg-green-600 text-white py-2 px-4 rounded hover:bg-green-700 transition"
+        >
+          Estimate Cost
+        </button>
+        <p
+          id="costOutput"
+          class="mt-2 text-sm text-gray-700 dark:text-gray-200"
+        >
+          Estimated Cost: --
+        </p>
+      </div>
+
+      <button
+        id="refreshBtn"
+        class="mt-6 w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 transition"
+      >
+        Refresh Data
+      </button>
+    </div>
+
+    <script src="../js/index.js"></script>
+    <script>
+      const toggleThemeBtn = document.getElementById("toggleThemeBtn");
+      const themeIcon = document.getElementById("themeIcon");
+
+      function updateThemeIcon() {
+        const isDark = document.documentElement.classList.contains("dark");
+        themeIcon.innerHTML = isDark
+          ? `<path d="M12 4.354a1 1 0 011-1h.001a1 1 0 011 1V6.5a1 1 0 01-2 0V4.354zM12 17.5a1 1 0 011 1V19.65a1 1 0 01-2 0V18.5a1 1 0 011-1zM18.364 5.636a1 1 0 011.415 0l1.06 1.06a1 1 0 01-1.414 1.415l-1.06-1.06a1 1 0 010-1.415zM4.636 17.95a1 1 0 011.415 0l1.06 1.06a1 1 0 01-1.414 1.415l-1.06-1.06a1 1 0 010-1.415zM4.354 12a1 1 0 01-1-1V11a1 1 0 011-1H6.5a1 1 0 010 2H4.354zM17.5 12a1 1 0 011-1h2.146a1 1 0 110 2H18.5a1 1 0 01-1-1zM5.636 5.636a1 1 0 010 1.415l-1.06 1.06A1 1 0 013.162 6.05l1.06-1.06a1 1 0 011.414 0zM19.95 17.95a1 1 0 00-1.415 0l-1.06 1.06a1 1 0 001.414 1.415l1.06-1.06a1 1 0 000-1.415zM12 7a5 5 0 100 10 5 5 0 000-10z"/>`
+          : `<path d="M21.64 13.65A9 9 0 0110.35 2.36a9 9 0 1011.29 11.29z"/>`;
+      }
+
+      toggleThemeBtn.addEventListener("click", () => {
+        document.documentElement.classList.toggle("dark");
+        const isDark = document.documentElement.classList.contains("dark");
+        localStorage.setItem("theme", isDark ? "dark" : "light");
+        updateThemeIcon();
+      });
+
+      window.addEventListener("DOMContentLoaded", () => {
+        const savedTheme = localStorage.getItem("theme");
+        if (savedTheme === "dark") {
+          document.documentElement.classList.add("dark");
+        } else {
+          document.documentElement.classList.remove("dark");
+        }
+        updateThemeIcon();
+      });
+    </script>
+  </body>
+</html>
